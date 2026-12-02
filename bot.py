@@ -732,11 +732,17 @@ def read_job_page(url):
         title = og["content"].strip()
     elif soup.title:
         title = soup.title.get_text(" ", strip=True)
+    # All the places a page states its job title (used for the role/level check).
+    titles = [title]
+    if og and og.get("content"):
+        titles.append(og["content"].strip())
+    if soup.title:
+        titles.append(soup.title.get_text(" ", strip=True))
     text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
     # The top of the page usually holds department, location and contract type.
     start = text.find(title) if title else -1
     head = text[max(start, 0):max(start, 0) + 700]
-    return title, head, text
+    return title, head, text, " | ".join(t for t in titles if t)
 
 
 # =====================================================================
@@ -774,13 +780,15 @@ def check_source(src, state, now):
                 break  # the rest will be checked next run
             opened += 1
             try:
-                title, head, full = read_job_page(s["url"])
+                title, head, full, all_titles = read_job_page(s["url"])
             except Exception as e:
                 print(f"[{name}] could not open {s['url']}: {e}")
                 continue
             in_city = bool(LOCATION_RE.search(head) or LOCATION_RE.search(s["url"])
                            or LOCATION_RE.search(full[:4000]))
-            ok = in_city and fits(title, head, full)
+            # Role and level must be in the job title itself, not in the description
+            # (a chef advert can mention "events" and "assistant" in its text).
+            ok = in_city and fits(all_titles, "", full)
             location = "London" if in_city else ""
             job = {"title": title or s["url"], "url": s["url"], "company": name,
                    "location": location}
