@@ -10,9 +10,6 @@
 "company": "asos",
 "type": "smartrecruiters"
 },
-"Acne Studios": {
-"missing": 1796310229
-},
 "Aime Leon Dore": {
 "eu": false,
 "token": "aimeleondore",
@@ -37,42 +34,18 @@
 "token": "anthropic",
 "type": "greenhouse"
 },
-"Aritzia": {
-"missing": 1796310229
-},
-"Aspire (influencer platform)": {
-"missing": 1796310230
-},
-"Axel Arigato": {
-"missing": 1796310229
-},
 "Axios": {
 "eu": false,
 "token": "axios",
 "type": "greenhouse"
 },
-"BBH London": {
-"missing": 1796310256
-},
 "Babbel": {
 "board": "babbel",
 "type": "ashby"
 },
-"Bang & Olufsen": {
-"missing": 1796310234
-},
-"Barry's": {
-"missing": 1796310256
-},
-"Battenhall": {
-"missing": 1796310226
-},
 "Bauer Media": {
 "company": "bauer",
 "type": "recruitee"
-},
-"Beauty Bay": {
-"missing": 1796310231
 },
 "Believe": {
 "company": "believe",
@@ -83,18 +56,6 @@
 "token": "blankstreet",
 "type": "greenhouse"
 },
-"Bloomberg Media": {
-"missing": 1796310248
-},
-"Bobbi Brown": {
-"missing": 1796310247
-},
-"Boden": {
-"missing": 1796310245
-},
-"Booking.com": {
-"missing": 1796310252
-},
 "Brandwatch": {
 "eu": false,
 "token": "brandwatch",
@@ -103,9 +64,6 @@
 "Bumble": {
 "board": "bumble",
 "type": "ashby"
-},
-"Bustle Digital Group": {
-"missing": 1796310251
 },
 "Butternut Box": {
 "eu": false,
@@ -117,9 +75,6 @@
 "token": "buzzfeed",
 "type": "greenhouse"
 },
-"By Rotation": {
-"missing": 1796310231
-},
 "Calm": {
 "eu": false,
 "token": "calm",
@@ -128,15 +83,6 @@
 "Canva": {
 "company": "canva",
 "type": "smartrecruiters"
-},
-"Captiv8": {
-"missing": 1796310228
-},
-"Charles Tyrwhitt": {
-"missing": 1796310231
-},
-"Chip": {
-"missing": 1796310244
 },
 "Cirkle": {
 "slug": "cirkle",
@@ -160,28 +106,13 @@
 "token": "cleo",
 "type": "greenhouse"
 },
-"Curve": {
-"missing": 1796310241
-},
-"DAZN": {
-"missing": 1796310247
-},
 "Deel": {
 "board": "deel",
 "type": "ashby"
 },
-"Deezer": {
-"missing": 1796310246
-},
 "Dentsu UK": {
 "slug": "dentsu",
 "type": "workable"
-},
-"Diffusion PR": {
-"missing": 1796310226
-},
-"Digitas UK": {
-"missing": 1796310227
 },
 "Discord": {
 "eu": false,
@@ -192,9 +123,6 @@
 "eu": false,
 "token": "duolingo",
 "type": "greenhouse"
-},
-"Dyson": {
-"missing": 1796310235
 },
 "Edelman UK": {
 "slug": "edelman",
@@ -209,25 +137,10 @@
 "token": "engine",
 "type": "greenhouse"
 },
-"Ennismore": {
-"missing": 1796310255
-},
-"Epidemic Sound": {
-"missing": 1796310249
-},
 "Everlane": {
 "eu": false,
 "token": "everlane",
 "type": "greenhouse"
-},
-"Expedia": {
-"missing": 1796310254
-},
-"F45": {
-"missing": 1796310259
-},
-"FTI Consulting (comms)": {
-"missing": 1796310227
 },
 "Fever (events)": {
 "eu": false,
@@ -239,12 +152,6 @@
 "token": "figma",
 "type": "greenhouse"
 },
-"Firehouse": {
-"missing": 1796310228
-},
-"Flat Iron": {
-"missing": 1796310264
-},
 "FleishmanHillard": {
 "eu": false,
 "token": "fleishmanhillard",
@@ -255,21 +162,9 @@
 "token": "flohealth",
 "type": "greenhouse"
 },
-"Function of Beauty": {
-"missing": 1796310233
-},
-"Generator Hostels": {
-"missing": 1796310261
-},
 "GetYourGuide": {
 "board": "getyourguide",
 "type": "ashby"
-},
-"Getir": {
-"missing": 1796310252
-},
-"Glow Recipe": {
-"missing": 1796310233
 },
 "GoCardless": {
 "eu": false,
@@ -281,9 +176,6 @@
 "token": "golin",
 "type": "greenhouse"
 },
-"Goodstuff Communications": {
-"missing": 1796310227
-},
 "Gousto": {
 "company": "gousto",
 "type": "smartrecruiters"
@@ -293,18 +185,9 @@
 "token": "greylondon",
 "type": "greenhouse"
 },
-"Hanbury Strategy": {
-"missing": 1796310224
-},
 "Havas UK": {
 "slug": "havas",
 "type": "workable"
-},
-"Headland": {
-"missing": 1796310224
-},
-"Headspace": {
-"missing": 1796310239
 },
 "Hearst UK": {
 "eu": false,
@@ -321,15 +204,6 @@
 "token": "hillandknowlton",
 "type": "greenhouse"
 },
-"Hill+Knowlton Strategies": {
-"missing": 1796310224
-},
-"Hims & Hers": {
-"missing": 1796310236
-},
-"Hoka / Deckers": {
-"missing": 1796310231
-},
 "Hootsuite": {
 "eu": false,
 "token": "hootsuite",
@@ -338,9 +212,6 @@
 "Hopper": {
 "board": "hopper",
 "type": "ashby"
-},
-"Hurr": {
-"missing": 1796310244
 },
 "Hush": {
 "company": "hush",
@@ -354,15 +225,9 @@
 "company": "iliabeauty",
 "type": "recruitee"
 },
-"Inhabit Hotels": {
-"missing": 1796310264
-},
 "Initiative": {
 "slug": "initiative",
 "type": "workable"
-},
-"Instinctif Partners": {
-"missing": 1796310226
 },
 "Intercom": {
 "eu": false,
@@ -374,9 +239,6 @@
 "token": "iris",
 "type": "greenhouse"
 },
-"Itsu": {
-"missing": 1796310257
-},
 "Jacquemus": {
 "company": "jacquemus",
 "type": "lever"
@@ -385,88 +247,37 @@
 "board": "jellyfish",
 "type": "ashby"
 },
-"Jellysmack": {
-"missing": 1796310264
-},
 "Jigsaw": {
 "board": "jigsaw",
 "type": "ashby"
 },
-"Joe Coffee": {
-"missing": 1796310254
-},
-"Kahoot": {
-"missing": 1796310265
-},
-"Kekst CNC": {
-"missing": 1796310225
-},
-"Kendo (Fenty Beauty)": {
-"missing": 1796310249
-},
-"Kerb (street food)": {
-"missing": 1796310256
-},
 "Ketchum": {
 "slug": "ketchum",
 "type": "workable"
-},
-"King (games)": {
-"missing": 1796310263
-},
-"Kith": {
-"missing": 1796310230
-},
-"Lansons": {
-"missing": 1796310225
 },
 "Later": {
 "eu": false,
 "token": "later",
 "type": "greenhouse"
 },
-"Leon": {
-"missing": 1796310261
-},
-"Lick Paint": {
-"missing": 1796310256
-},
 "Linqia": {
 "eu": false,
 "token": "linqia",
 "type": "greenhouse"
-},
-"Lucid Group": {
-"missing": 1796310226
 },
 "Manifest": {
 "eu": false,
 "token": "manifest",
 "type": "greenhouse"
 },
-"Market Hall": {
-"missing": 1796310261
-},
 "Mediacom / EssenceMediacom": {
 "company": "mediacom",
 "type": "smartrecruiters"
-},
-"Megan's": {
-"missing": 1796310253
 },
 "Mejuri": {
 "eu": false,
 "token": "mejuri",
 "type": "greenhouse"
-},
-"Meltwater": {
-"missing": 1796310228
-},
-"Mention Me": {
-"missing": 1796310230
-},
-"Merit Beauty": {
-"missing": 1796310233
 },
 "Miro": {
 "board": "miro",
@@ -480,9 +291,6 @@
 "eu": false,
 "token": "moltonbrown",
 "type": "greenhouse"
-},
-"Moncler": {
-"missing": 1796310243
 },
 "Monzo": {
 "eu": false,
@@ -502,24 +310,9 @@
 "board": "multiverse",
 "type": "ashby"
 },
-"Mytheresa": {
-"missing": 1796310230
-},
-"Nanushka": {
-"missing": 1796310230
-},
-"Notes Coffee": {
-"missing": 1796310254
-},
-"Nothing (tech)": {
-"missing": 1796310237
-},
 "Notion": {
 "board": "notion",
 "type": "ashby"
-},
-"Ogilvy PR": {
-"missing": 1796310225
 },
 "Omio": {
 "company": "omio",
@@ -529,9 +322,6 @@
 "eu": false,
 "token": "onrunning",
 "type": "greenhouse"
-},
-"OneFootball": {
-"missing": 1796310261
 },
 "OpenAI": {
 "board": "openai",
@@ -551,19 +341,10 @@
 "token": "peloton",
 "type": "greenhouse"
 },
-"Pho": {
-"missing": 1796310253
-},
 "Pinterest": {
 "eu": false,
 "token": "pinterest",
 "type": "greenhouse"
-},
-"Plum": {
-"missing": 1796310256
-},
-"Portland Communications": {
-"missing": 1796310226
 },
 "R/GA": {
 "eu": false,
@@ -574,9 +355,6 @@
 "company": "rotate",
 "type": "recruitee"
 },
-"Rapha": {
-"missing": 1796310245
-},
 "Reddit": {
 "eu": false,
 "token": "reddit",
@@ -585,9 +363,6 @@
 "Represent": {
 "company": "represent",
 "type": "recruitee"
-},
-"Revolut": {
-"missing": 1796310244
 },
 "Riot Games": {
 "eu": false,
@@ -599,45 +374,15 @@
 "token": "ritual",
 "type": "greenhouse"
 },
-"SEC Newgate": {
-"missing": 1796310226
-},
-"Saatchi & Saatchi": {
-"missing": 1796310229
-},
-"Secret Escapes": {
-"missing": 1796310238
-},
-"Selina": {
-"missing": 1796310255
-},
-"Seraphine": {
-"missing": 1796310231
-},
-"Seven Dials Market": {
-"missing": 1796310257
-},
 "SharkNinja": {
 "eu": false,
 "token": "sharkninjaoperatingllc",
 "type": "greenhouse"
 },
-"Simba Sleep": {
-"missing": 1796310239
-},
-"Smeg UK": {
-"missing": 1796310236
-},
 "Sol de Janeiro": {
 "eu": false,
 "token": "soldejaneiro",
 "type": "greenhouse"
-},
-"SoundCloud": {
-"missing": 1796310246
-},
-"Space & Time": {
-"missing": 1796310228
 },
 "Sprout Social": {
 "eu": false,
@@ -648,12 +393,6 @@
 "eu": false,
 "token": "squarespace",
 "type": "greenhouse"
-},
-"Stagwell (agencies)": {
-"missing": 1796310228
-},
-"Starling Bank": {
-"missing": 1796310242
 },
 "Strava": {
 "board": "strava",
@@ -668,9 +407,6 @@
 "board": "substack",
 "type": "ashby"
 },
-"Summer Fridays": {
-"missing": 1796310232
-},
 "Supercell": {
 "board": "supercell",
 "type": "ashby"
@@ -683,15 +419,6 @@
 "Synthesia": {
 "board": "synthesia",
 "type": "ashby"
-},
-"THG Beauty": {
-"missing": 1796310232
-},
-"Tails.com": {
-"missing": 1796310253
-},
-"Talkwalker": {
-"missing": 1796310229
 },
 "Tatcha": {
 "eu": false,
@@ -708,15 +435,6 @@
 "token": "thenewyorktimes",
 "type": "greenhouse"
 },
-"The Hoxton": {
-"missing": 1796310256
-},
-"The PHA Group": {
-"missing": 1796310227
-},
-"Therabody": {
-"missing": 1796310236
-},
 "Toast": {
 "eu": false,
 "token": "toast",
@@ -725,9 +443,6 @@
 "Tony's Chocolonely": {
 "company": "tonyschocolonely",
 "type": "recruitee"
-},
-"Tortoise Media": {
-"missing": 1796310247
 },
 "Trainline": {
 "board": "trainline",
@@ -738,23 +453,14 @@
 "token": "tripadvisor",
 "type": "greenhouse"
 },
-"Trouva": {
-"missing": 1796310231
-},
 "Twitch": {
 "eu": false,
 "token": "twitch",
 "type": "greenhouse"
 },
-"UM London": {
-"missing": 1796310241
-},
 "Uber Eats": {
 "company": "uber",
 "type": "smartrecruiters"
-},
-"Ubisoft": {
-"missing": 1796310251
 },
 "Vestiaire Collective": {
 "company": "vestiairecollective",
@@ -773,12 +479,6 @@
 "W Communications": {
 "slug": "w-communications",
 "type": "workable"
-},
-"WatchHouse": {
-"missing": 1796310254
-},
-"Westman Atelier": {
-"missing": 1796310240
 },
 "Whalar": {
 "eu": false,
@@ -802,12 +502,6 @@
 "ZOE": {
 "board": "zoe",
 "type": "ashby"
-},
-"Zalando": {
-"missing": 1796310230
-},
-"Zapp": {
-"missing": 1796310252
 },
 "Zilch": {
 "board": "zilch",
