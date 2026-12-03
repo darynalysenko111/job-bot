@@ -548,13 +548,13 @@ def save_state(state):
 # =====================================================================
 
 
-def tg_send(text):
+def tg_send(text, preview=True):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         print("[telegram] not configured. Message:\n" + text)
         return False
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {"chat_id": TELEGRAM_CHAT_ID, "text": text[:4000], "parse_mode": "HTML",
-               "disable_web_page_preview": False}
+               "disable_web_page_preview": not preview}
     for _ in range(3):
         try:
             r = requests.post(url, json=payload, timeout=20)
@@ -692,6 +692,41 @@ def list_page(src):
     return [{"key": f"{src['name']}|{jid}", "url": found[jid], "needs_page": True} for jid in order]
 
 
+def _ts(value):
+    """Turn a date from a job board (ISO text or milliseconds) into seconds, or None."""
+    if value in (None, ""):
+        return None
+    try:
+        if isinstance(value, (int, float)):
+            return int(value / 1000 if value > 10**11 else value)
+        from datetime import datetime
+        v = str(value).strip().replace("Z", "+00:00")
+        if len(v) == 10:
+            v += "T00:00:00+00:00"
+        d = datetime.fromisoformat(v)
+        if d.tzinfo is None:
+            from datetime import timezone
+            d = d.replace(tzinfo=timezone.utc)
+        return int(d.timestamp())
+    except (ValueError, TypeError):
+        return None
+
+
+def _workday_ts(text):
+    """Workday says "Posted Today", "Posted Yesterday" or "Posted 3 Days Ago"."""
+    t = (text or "").lower()
+    if "today" in t:
+        days = 0
+    elif "yesterday" in t:
+        days = 1
+    else:
+        m = re.search(r"(\d+)\+?\s*days?", t)
+        if not m or "+" in t:
+            return None
+        days = int(m.group(1))
+    return int(time.time()) - days * 86400
+
+
 def list_workday(src):
     api = f"https://{src['host']}/wday/cxs/{src['tenant']}/{src['site']}/jobs"
     sess = requests.Session()
@@ -725,6 +760,7 @@ def list_workday(src):
                 "url": f"https://{src['host']}/en-US/{src['site']}{path}",
                 "title": p.get("title", ""),
                 "location": p.get("locationsText", ""),
+                "posted": _workday_ts(p.get("postedOn", "")),
                 "needs_page": False,
             })
         offset += 20
@@ -749,6 +785,7 @@ def list_greenhouse(src):
                 "url": j.get("absolute_url", ""),
                 "title": j.get("title", ""),
                 "location": (j.get("location") or {}).get("name", ""),
+                "posted": _ts(j.get("first_published") or j.get("updated_at")),
                 "needs_page": False,
             } for j in r.json().get("jobs", [])]
     # API closed: read the public job board page instead.
@@ -786,6 +823,7 @@ def list_lever(src):
         "url": j.get("hostedUrl", ""),
         "title": j.get("text", ""),
         "location": (j.get("categories") or {}).get("location", ""),
+        "posted": _ts(j.get("createdAt")),
         "needs_page": False,
     } for j in r.json()]
 
@@ -802,6 +840,7 @@ def list_smartrecruiters(src):
             "url": f"https://jobs.smartrecruiters.com/{src['company']}/{j['id']}",
             "title": j.get("name", ""),
             "location": ", ".join(x for x in [loc.get("city"), loc.get("country")] if x),
+            "posted": _ts(j.get("releasedDate")),
             "needs_page": False,
         })
     return out
@@ -823,6 +862,7 @@ def list_workable(src):
             "url": j.get("url") or f"https://apply.workable.com/{slug}/j/{code}/",
             "title": j.get("title", ""),
             "location": loc,
+            "posted": _ts(j.get("published_on") or j.get("created_at")),
             "needs_page": False,
         })
     return out
@@ -839,6 +879,7 @@ def list_recruitee(src):
             "title": j.get("title", ""),
             "location": j.get("location") or ", ".join(
                 x for x in [j.get("city"), j.get("country")] if x),
+            "posted": _ts(j.get("published_at") or j.get("created_at")),
             "needs_page": False,
         })
     return out
@@ -857,6 +898,7 @@ def list_ashby(src):
             "url": j.get("jobUrl") or j.get("applyUrl", ""),
             "title": j.get("title", ""),
             "location": ", ".join([loc] + extra),
+            "posted": _ts(j.get("publishedAt")),
             "needs_page": False,
         })
     return out
@@ -1150,6 +1192,51 @@ def tg_send_long(text):
         tg_send(html.escape(chunk))
 
 
+RECENT_DAYS = 14  # the test report also lists fitting jobs published in this many days
+
+
+def send_recent_digest(results):
+    """After a test: send every fitting London job published in the last RECENT_DAYS days."""
+    now = int(time.time())
+    recent = []
+    for src, stubs, e, _extra in results:
+        if e is not None:
+            continue
+        for s in stubs:
+            if s.get("needs_page") or not s.get("posted"):
+                continue
+            if now - s["posted"] > RECENT_DAYS * 86400:
+                continue
+            loc = s.get("location", "")
+            in_city = bool(LOCATION_RE.search(loc) or LOCATION_RE.search(s.get("title", "")))
+            if not in_city and src["type"] == "workday" and re.search(r"\d+\s+Locations", loc):
+                in_city = True
+            if in_city and fits(s.get("title", ""), agency=src.get("agency", False)):
+                recent.append((s["posted"], src["name"], s))
+    recent.sort(key=lambda x: x[0], reverse=True)
+    if not recent:
+        tg_send(f"📋 За последние {RECENT_DAYS} дней подходящих вакансий с датой публикации не нашлось.")
+        return
+    blocks = []
+    for posted, company, s in recent:
+        days = max(0, (now - posted) // 86400)
+        when = "сегодня" if days == 0 else ("вчера" if days == 1 else f"{days} дн. назад")
+        job = {"title": s.get("title", ""), "company": company,
+               "location": s.get("location", ""), "url": s["url"]}
+        blocks.append(format_job(job).replace("🆕 ", "", 1) + f"\n🗓 {when}")
+    head = (f"📋 Подходящие вакансии в Лондоне за последние {RECENT_DAYS} дней: {len(blocks)}"
+            "\n(сначала самые новые; у части сайтов дат нет, их тут не будет)")
+    tg_send(head, preview=False)
+    chunk = ""
+    for b in blocks:
+        if len(chunk) + len(b) + 2 > 3800:
+            tg_send(chunk, preview=False)
+            chunk = ""
+        chunk += b + "\n\n"
+    if chunk.strip():
+        tg_send(chunk, preview=False)
+
+
 def test():
     state = load_state()
     # A test always looks again for companies whose job page was not found before.
@@ -1210,6 +1297,7 @@ def test():
         detail_msg = "🔧 Технические детали для Claude:\n" + "\n".join(details)
         print(detail_msg)
         tg_send_long(detail_msg[:11000])
+    send_recent_digest(results)
 
 
 if __name__ == "__main__":
