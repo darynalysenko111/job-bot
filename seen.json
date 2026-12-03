@@ -1,5 +1,606 @@
 {
 "meta": {
+"auto": {
+"1Rebel": {
+"missing": 1796310031
+},
+"ASOS": {
+"company": "asos",
+"type": "smartrecruiters"
+},
+"Abbott Lyon": {
+"missing": 1796310015
+},
+"Aesop": {
+"missing": 1796310025
+},
+"Airbnb": {
+"eu": false,
+"token": "airbnb",
+"type": "greenhouse"
+},
+"Allbirds": {
+"missing": 1796310011
+},
+"Amplify (events)": {
+"board": "amplify",
+"type": "ashby"
+},
+"Augustinus Bader": {
+"missing": 1796310017
+},
+"Bauer Media": {
+"company": "bauer",
+"type": "recruitee"
+},
+"Beggars Group": {
+"missing": 1796310044
+},
+"Believe": {
+"company": "believe",
+"type": "smartrecruiters"
+},
+"Billion Dollar Boy": {
+"missing": 1796309996
+},
+"Bloom & Wild": {
+"missing": 1796310020
+},
+"Boiler Room": {
+"missing": 1796310056
+},
+"Born Social": {
+"missing": 1796309996
+},
+"Borough Kitchen": {
+"missing": 1796310050
+},
+"Brands2Life": {
+"missing": 1796309999
+},
+"Brazen PR": {
+"missing": 1796310020
+},
+"BrewDog": {
+"missing": 1796310029
+},
+"Bumble": {
+"board": "bumble",
+"type": "ashby"
+},
+"Burberry": {
+"missing": 1796310004
+},
+"Byredo": {
+"missing": 1796310017
+},
+"Cake (experiential)": {
+"missing": 1796310005
+},
+"Canva": {
+"company": "canva",
+"type": "smartrecruiters"
+},
+"Cirkle": {
+"slug": "cirkle",
+"type": "workable"
+},
+"Clarion Communications": {
+"board": "clarion",
+"type": "ashby"
+},
+"ClassPass": {
+"board": "classpass",
+"type": "ashby"
+},
+"Cleo": {
+"eu": false,
+"token": "cleo",
+"type": "greenhouse"
+},
+"Condé Nast": {
+"missing": 1796310046
+},
+"Coty": {
+"missing": 1796310038
+},
+"Croud": {
+"missing": 1796309997
+},
+"Cult Beauty": {
+"missing": 1796310032
+},
+"DECIEM / The Ordinary": {
+"missing": 1796310016
+},
+"Daisy London": {
+"missing": 1796310029
+},
+"Dazed Media": {
+"missing": 1796310057
+},
+"Depop": {
+"missing": 1796310004
+},
+"Diptyque": {
+"missing": 1796310026
+},
+"Discord": {
+"eu": false,
+"token": "discord",
+"type": "greenhouse"
+},
+"Duolingo": {
+"eu": false,
+"token": "duolingo",
+"type": "greenhouse"
+},
+"Edyn (Locke hotels)": {
+"missing": 1796310036
+},
+"Elemis": {
+"missing": 1796310031
+},
+"Eventbrite": {
+"missing": 1796310045
+},
+"Fanbytes": {
+"missing": 1796310011
+},
+"Fever (events)": {
+"eu": false,
+"token": "feverup",
+"type": "greenhouse"
+},
+"Fever-Tree": {
+"missing": 1796310028
+},
+"FleishmanHillard": {
+"eu": false,
+"token": "fleishmanhillard",
+"type": "greenhouse"
+},
+"Fora": {
+"missing": 1796310039
+},
+"Frank PR": {
+"missing": 1796309999
+},
+"Fresha": {
+"missing": 1796310037
+},
+"GAIL's": {
+"missing": 1796310056
+},
+"GANNI": {
+"missing": 1796310017
+},
+"Gleam Futures": {
+"missing": 1796310017
+},
+"Golin": {
+"eu": false,
+"token": "golin",
+"type": "greenhouse"
+},
+"Gousto": {
+"company": "gousto",
+"type": "smartrecruiters"
+},
+"Grayling": {
+"missing": 1796309998
+},
+"Graze": {
+"missing": 1796310040
+},
+"Grind": {
+"missing": 1796310046
+},
+"Gymbox": {
+"missing": 1796310030
+},
+"Havas UK": {
+"slug": "havas",
+"type": "workable"
+},
+"Hearst UK": {
+"eu": false,
+"token": "hearst",
+"type": "greenhouse"
+},
+"HelloFresh": {
+"eu": false,
+"token": "hellofresh",
+"type": "greenhouse"
+},
+"Heura": {
+"missing": 1796310037
+},
+"Highsnobiety": {
+"missing": 1796310040
+},
+"Hill & Knowlton": {
+"eu": false,
+"token": "hillandknowlton",
+"type": "greenhouse"
+},
+"Hinge": {
+"missing": 1796310044
+},
+"Honest Burgers": {
+"missing": 1796310028
+},
+"Hope&Glory": {
+"missing": 1796309998
+},
+"Hotwire": {
+"missing": 1796310000
+},
+"Huda Beauty": {
+"missing": 1796310021
+},
+"Hypebeast": {
+"company": "hypebeast",
+"type": "lever"
+},
+"Iris": {
+"eu": false,
+"token": "iris",
+"type": "greenhouse"
+},
+"JKS Restaurants": {
+"missing": 1796310043
+},
+"Jellyfish": {
+"board": "jellyfish",
+"type": "ashby"
+},
+"Jigsaw": {
+"board": "jigsaw",
+"type": "ashby"
+},
+"Jimmy Choo": {
+"missing": 1796310028
+},
+"Joseph Joseph": {
+"missing": 1796310047
+},
+"Ketchum": {
+"slug": "ketchum",
+"type": "workable"
+},
+"Kite Factory": {
+"missing": 1796310017
+},
+"Klarna": {
+"missing": 1796310045
+},
+"Kobalt": {
+"missing": 1796310044
+},
+"Kosas": {
+"missing": 1796310032
+},
+"Kurt Geiger": {
+"missing": 1796310025
+},
+"L'Occitane": {
+"missing": 1796310038
+},
+"LADbible Group": {
+"missing": 1796310046
+},
+"Leo Burnett / Publicis": {
+"missing": 1796310002
+},
+"Lexis": {
+"missing": 1796310007
+},
+"Live & Breathe": {
+"missing": 1796310002
+},
+"Live Nation": {
+"missing": 1796310041
+},
+"Lounge Underwear": {
+"missing": 1796310027
+},
+"Lucky Saint": {
+"missing": 1796310037
+},
+"ME+EM": {
+"missing": 1796310016
+},
+"Medik8": {
+"missing": 1796310037
+},
+"Mejuri": {
+"eu": false,
+"token": "mejuri",
+"type": "greenhouse"
+},
+"Mindful Chef": {
+"missing": 1796310035
+},
+"Moju": {
+"company": "moju",
+"type": "recruitee"
+},
+"Molton Brown": {
+"eu": false,
+"token": "moltonbrown",
+"type": "greenhouse"
+},
+"Monzo": {
+"eu": false,
+"token": "monzo",
+"type": "greenhouse"
+},
+"Mother London": {
+"missing": 1796309999
+},
+"Mumsnet": {
+"missing": 1796310047
+},
+"NBCUniversal": {
+"missing": 1796310048
+},
+"NEOM": {
+"missing": 1796310024
+},
+"Never Fully Dressed": {
+"missing": 1796310013
+},
+"Oatly": {
+"missing": 1796310026
+},
+"Oddbox": {
+"missing": 1796310031
+},
+"Olaplex": {
+"missing": 1796310016
+},
+"Ottolenghi": {
+"missing": 1796310029
+},
+"Pangaia": {
+"missing": 1796310006
+},
+"Papier": {
+"missing": 1796310019
+},
+"Pat McGrath Labs": {
+"missing": 1796310037
+},
+"Patreon": {
+"board": "patreon",
+"type": "ashby"
+},
+"Peloton": {
+"eu": false,
+"token": "peloton",
+"type": "greenhouse"
+},
+"Pepperstone": {
+"missing": 1796310047
+},
+"Pinterest": {
+"eu": false,
+"token": "pinterest",
+"type": "greenhouse"
+},
+"Pip & Nut": {
+"missing": 1796310037
+},
+"Pretty Green": {
+"missing": 1796310004
+},
+"Prohibition PR": {
+"missing": 1796310000
+},
+"Puig": {
+"missing": 1796310023
+},
+"Rare Beauty": {
+"missing": 1796310030
+},
+"Ready10": {
+"missing": 1796309996
+},
+"Reddit": {
+"eu": false,
+"token": "reddit",
+"type": "greenhouse"
+},
+"Refy": {
+"missing": 1796310036
+},
+"Reiss": {
+"missing": 1796310011
+},
+"Represent": {
+"company": "represent",
+"type": "recruitee"
+},
+"Rhode": {
+"missing": 1796310024
+},
+"Riot Games": {
+"eu": false,
+"token": "riotgames",
+"type": "greenhouse"
+},
+"Rituals": {
+"missing": 1796310034
+},
+"SKIMS": {
+"missing": 1796310015
+},
+"Second Home": {
+"missing": 1796310034
+},
+"Secret Cinema": {
+"missing": 1796310054
+},
+"Seen Connects": {
+"missing": 1796310001
+},
+"Self-Portrait": {
+"missing": 1796310020
+},
+"Seven Hills": {
+"missing": 1796310000
+},
+"Sezane": {
+"missing": 1796310009
+},
+"SharkNinja": {
+"eu": false,
+"token": "sharkninjaoperatingllc",
+"type": "greenhouse"
+},
+"Shine Communications": {
+"missing": 1796310000
+},
+"Skyscanner": {
+"missing": 1796310044
+},
+"Snap": {
+"missing": 1796310045
+},
+"Social Chain": {
+"missing": 1796310013
+},
+"Sol de Janeiro": {
+"eu": false,
+"token": "soldejaneiro",
+"type": "greenhouse"
+},
+"Squarespace": {
+"eu": false,
+"token": "squarespace",
+"type": "greenhouse"
+},
+"Strava": {
+"board": "strava",
+"type": "ashby"
+},
+"Substack": {
+"board": "substack",
+"type": "ashby"
+},
+"Sweaty Betty": {
+"missing": 1796310008
+},
+"Takumi": {
+"missing": 1796310002
+},
+"Taylor Herring": {
+"missing": 1796310010
+},
+"The Goat Agency": {
+"missing": 1796309998
+},
+"The Social Shepherd": {
+"missing": 1796310002
+},
+"Third Space": {
+"missing": 1796310043
+},
+"Time Out": {
+"missing": 1796310042
+},
+"Toast": {
+"eu": false,
+"token": "toast",
+"type": "greenhouse"
+},
+"Tony's Chocolonely": {
+"company": "tonyschocolonely",
+"type": "recruitee"
+},
+"Trainline": {
+"board": "trainline",
+"type": "ashby"
+},
+"Treatwell": {
+"missing": 1796310034
+},
+"Tropic Skincare": {
+"missing": 1796310040
+},
+"Twitch": {
+"eu": false,
+"token": "twitch",
+"type": "greenhouse"
+},
+"Typology": {
+"missing": 1796310018
+},
+"Unit9": {
+"missing": 1796310016
+},
+"VICE": {
+"missing": 1796310043
+},
+"VML UK": {
+"missing": 1796310018
+},
+"Vestiaire Collective": {
+"company": "vestiairecollective",
+"type": "lever"
+},
+"Victoria Beckham": {
+"missing": 1796310018
+},
+"Vinted": {
+"missing": 1796310005
+},
+"W Communications": {
+"slug": "w-communications",
+"type": "workable"
+},
+"Wagamama": {
+"missing": 1796310039
+},
+"Wavemaker": {
+"missing": 1796310002
+},
+"Wella Company": {
+"missing": 1796310040
+},
+"Whalar": {
+"eu": false,
+"token": "whalar",
+"type": "greenhouse"
+},
+"Whistles": {
+"missing": 1796310013
+},
+"Wieden+Kennedy": {
+"eu": false,
+"token": "wk",
+"type": "greenhouse"
+},
+"Wild Refill": {
+"missing": 1796310021
+},
+"Wise": {
+"eu": false,
+"token": "wise",
+"type": "greenhouse"
+},
+"YNAP / Net-a-Porter": {
+"missing": 1796310021
+},
+"ZOE": {
+"board": "zoe",
+"type": "ashby"
+},
+"citizenM": {
+"missing": 1796310033
+}
+},
 "baselined": [
 "LVMH (Dior, Louis Vuitton, Celine, Moët Hennessy, Guerlain...)",
 "Richemont (Cartier, Van Cleef & Arpels, Chloé...)",
