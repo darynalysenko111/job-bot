@@ -39,13 +39,20 @@ ROLE_KEYWORDS = [
     "marketing", "pr", "public relations", "press",
     "communications", "communication", "comms",
     "events", "event",
-    "brand", "social media", "influencer",
+    "brand", "social media", "social", "influencer",
+    "content", "partnerships", "community", "campaign", "campaigns",
 ]
+
+# At PR, social and influencer agencies junior jobs are usually called
+# "Account Executive", "Talent Assistant" and so on, so these count as a role there.
+AGENCY_ROLE_KEYWORDS = ["account", "talent", "creator", "creative", "client"]
 
 # ...and one of these.
 LEVEL_KEYWORDS = [
     "intern", "internship", "interns", "executive",
     "assistant", "coordinator", "co-ordinator",
+    "junior", "graduate", "trainee", "apprentice", "apprenticeship",
+    "associate", "officer", "entry level", "placement",
 ]
 
 # Never send jobs containing these.
@@ -118,29 +125,33 @@ SOURCES = [
     },
 
     # ---------- Marketing & PR agencies ----------
-    {"name": "Hanover (PR agency)", "type": "greenhouse", "token": "hanover"},
-    {"name": "DEPT (marketing agency)", "type": "greenhouse", "token": "dept"},
-    {"name": "Fully Vested (PR agency)", "type": "lever", "company": "fullyvested"},
+    {"name": "Hanover (PR agency)", "type": "greenhouse", "token": "hanover", "agency": True},
+    {"name": "DEPT (marketing agency)", "type": "greenhouse", "token": "dept", "agency": True},
+    {"name": "Fully Vested (PR agency)", "type": "lever", "company": "fullyvested", "agency": True},
     {
         "name": "Influencer (creator marketing agency)",
+        "agency": True,
         "type": "page",
         "urls": ["https://influencer.teamtailor.com/jobs", "https://influencer.teamtailor.com/jobs.rss"], "empty_ok": True,
         "link_re": r"/jobs/(\d{5,})-[\w\-]+",
     },
     {
         "name": "Uncovered (social agency)",
+        "agency": True,
         "type": "page",
         "urls": ["https://uncoveredgroup-1688718843.teamtailor.com/jobs", "https://uncoveredgroup-1688718843.teamtailor.com/jobs.rss"], "empty_ok": True,
         "link_re": r"/jobs/(\d{5,})-[\w\-]+",
     },
     {
         "name": "TEAM LEWIS (PR agency)",
+        "agency": True,
         "type": "page",
         "urls": ["https://www.teamlewis.com/opportunities/"],
         "link_re": r"teamlewis\.com/opportunities/([a-z0-9][\w\-]+)/",
     },
     {
         "name": "Freuds (PR agency)",
+        "agency": True,
         "type": "page",
         "urls": ["https://www.freuds.com/careers"],
         "link_re": r"(?:freuds\.com/|[\"'/])careers/([a-z0-9][\w\-]+)",
@@ -198,9 +209,10 @@ SOURCES = [
         "urls": ["https://flightstory.teamtailor.com/jobs", "https://flightstory.teamtailor.com/jobs.rss"], "empty_ok": True,
         "link_re": r"/jobs/(\d{5,})-[\w\-]+",
     },
-    {"name": "OLIVER (in-house agencies)", "type": "greenhouse", "token": "oliver"},
+    {"name": "OLIVER (in-house agencies)", "type": "greenhouse", "token": "oliver", "agency": True},
     {
         "name": "Lucky Seven Marketing",
+        "agency": True,
         "type": "page",
         "urls": ["https://thegrowthfoundation-1640252175.teamtailor.com/jobs", "https://thegrowthfoundation-1640252175.teamtailor.com/jobs.rss"], "empty_ok": True,
         "link_re": r"/jobs/(\d{5,})-[\w\-]+",
@@ -248,22 +260,23 @@ SOURCES = [
     },
 
     # ---------- Agencies (PR, social, influencer, media) ----------
-    {"name": "Brunswick Group", "type": "greenhouse", "token": "brunswickgroup"},
-    {"name": "Burson", "type": "greenhouse", "token": "bursonglobal"},
-    {"name": "Axicom (PR agency)", "type": "greenhouse", "token": "axicom"},
-    {"name": "Ogilvy UK", "type": "greenhouse", "token": "ogilvyuk"},
-    {"name": "Movers+Shakers", "type": "greenhouse", "token": "moversshakers"},
-    {"name": "Fuse / OMG UK", "type": "greenhouse", "token": "omguk"},
-    {"name": "PMG", "type": "greenhouse", "token": "pmg"},
-    {"name": "Game Seven", "type": "greenhouse", "token": "gameseven"},
+    {"name": "Brunswick Group", "type": "greenhouse", "token": "brunswickgroup", "agency": True},
+    {"name": "Burson", "type": "greenhouse", "token": "bursonglobal", "agency": True},
+    {"name": "Axicom (PR agency)", "type": "greenhouse", "token": "axicom", "agency": True},
+    {"name": "Ogilvy UK", "type": "greenhouse", "token": "ogilvyuk", "agency": True},
+    {"name": "Movers+Shakers", "type": "greenhouse", "token": "moversshakers", "agency": True},
+    {"name": "Fuse / OMG UK", "type": "greenhouse", "token": "omguk", "agency": True},
+    {"name": "PMG", "type": "greenhouse", "token": "pmg", "agency": True},
+    {"name": "Game Seven", "type": "greenhouse", "token": "gameseven", "agency": True},
     {"name": "Awin", "type": "greenhouse", "token": "awin"},
     {"name": "LTK", "type": "greenhouse", "token": "ltkuk"},
-    {"name": "VCCP Roar (PR agency)", "type": "greenhouse", "token": "vccproar", "eu": True},
-    {"name": "Brainlabs", "type": "greenhouse", "token": "brainlabs", "eu": True},
-    {"name": "Sunshine Sachs (PR agency)", "type": "lever", "company": "sunshinesachs"},
-    {"name": "We Are Social (social agency)", "type": "workable", "slug": "we-are-social-1"},
+    {"name": "VCCP Roar (PR agency)", "type": "greenhouse", "token": "vccproar", "eu": True, "agency": True},
+    {"name": "Brainlabs", "type": "greenhouse", "token": "brainlabs", "eu": True, "agency": True},
+    {"name": "Sunshine Sachs (PR agency)", "type": "lever", "company": "sunshinesachs", "agency": True},
+    {"name": "We Are Social (social agency)", "type": "workable", "slug": "we-are-social-1", "agency": True},
     {
         "name": "Weber Shandwick (PR agency)",
+        "agency": True,
         "type": "page",
         "urls": ["https://webershandwick.co.uk/careers/", "https://webershandwick.co.uk/jobs/"],
         "link_re": r"webershandwick\.co\.uk/job/([a-z0-9][\w\-]+)",
@@ -275,15 +288,15 @@ SOURCES = [
         "urls": ["https://talent.londonandpartners.com/"],
         "link_re": r"/postings/([0-9a-f]{8}-[0-9a-f\-]{27})",
     },
-    {"name": "re:act marketing", "type": "workable", "slug": "re-act-marketing-ltd"},
-    {"name": "Inspired Thinking Group", "type": "workable", "slug": "itg"},
+    {"name": "re:act marketing", "type": "workable", "slug": "re-act-marketing-ltd", "agency": True},
+    {"name": "Inspired Thinking Group", "type": "workable", "slug": "itg", "agency": True},
     {"name": "Channel Factory", "type": "workable", "slug": "channel-factory"},
     {"name": "Eventogy (events)", "type": "workable", "slug": "eventogy"},
-    {"name": "The Specialist Works", "type": "workable", "slug": "thespecialistworks"},
-    {"name": "Living Things", "type": "workable", "slug": "living-things-1"},
-    {"name": "The Romans (PR agency)", "type": "page", "urls": ["https://theromans.teamtailor.com/jobs", "https://theromans.teamtailor.com/jobs.rss"], "empty_ok": True, "link_re": r"/jobs/(\d{5,})-[\w\-]+"},
-    {"name": "MHP Group / Mischief", "type": "page", "urls": ["https://mhpgroup.teamtailor.com/jobs", "https://mhpgroup.teamtailor.com/jobs.rss"], "empty_ok": True, "link_re": r"/jobs/(\d{5,})-[\w\-]+"},
-    {"name": "M&C Saatchi", "type": "page", "urls": ["https://careers.mcsaatchi.com/jobs", "https://careers.mcsaatchi.com/jobs.rss"], "empty_ok": True, "link_re": r"/jobs/(\d{5,})-[\w\-]+"},
+    {"name": "The Specialist Works", "type": "workable", "slug": "thespecialistworks", "agency": True},
+    {"name": "Living Things", "type": "workable", "slug": "living-things-1", "agency": True},
+    {"name": "The Romans (PR agency)", "type": "page", "urls": ["https://theromans.teamtailor.com/jobs", "https://theromans.teamtailor.com/jobs.rss"], "empty_ok": True, "link_re": r"/jobs/(\d{5,})-[\w\-]+", "agency": True},
+    {"name": "MHP Group / Mischief", "type": "page", "urls": ["https://mhpgroup.teamtailor.com/jobs", "https://mhpgroup.teamtailor.com/jobs.rss"], "empty_ok": True, "link_re": r"/jobs/(\d{5,})-[\w\-]+", "agency": True},
+    {"name": "M&C Saatchi", "type": "page", "urls": ["https://careers.mcsaatchi.com/jobs", "https://careers.mcsaatchi.com/jobs.rss"], "empty_ok": True, "link_re": r"/jobs/(\d{5,})-[\w\-]+", "agency": True},
 
     # ---------- Music, media, entertainment ----------
     {"name": "Sony Music", "type": "greenhouse", "token": "sonymusicentertainment"},
@@ -335,9 +348,191 @@ SOURCES = [
         "urls": ["https://jobs.greeneking.co.uk/"],
         "link_re": r"/job/[^\"'\s<>?#]*?-jid-(\d+)",
     },
+
+    # ---------- PR, social and influencer agencies (found automatically) ----------
+    {"name": "Golin", "type": "auto", "slugs": ["golin"], "agency": True},
+    {"name": "FleishmanHillard", "type": "auto", "slugs": ["fleishmanhillard", "fleishman"], "agency": True},
+    {"name": "Ketchum", "type": "auto", "slugs": ["ketchum"], "agency": True},
+    {"name": "Hill & Knowlton", "type": "auto", "slugs": ["hillandknowlton", "hkstrategies"], "agency": True},
+    {"name": "Hope&Glory", "type": "auto", "slugs": ["hopeandglory", "hopeandglorypr"], "agency": True},
+    {"name": "Taylor Herring", "type": "auto", "slugs": ["taylorherring"], "agency": True},
+    {"name": "W Communications", "type": "auto", "slugs": ["wcommunications", "w-communications"], "agency": True},
+    {"name": "Ready10", "type": "auto", "slugs": ["ready10"], "agency": True},
+    {"name": "Social Chain", "type": "auto", "slugs": ["socialchain", "socialchaingroup"], "agency": True},
+    {"name": "Born Social", "type": "auto", "slugs": ["bornsocial"], "agency": True},
+    {"name": "The Goat Agency", "type": "auto", "slugs": ["thegoatagency", "goatagency"], "agency": True},
+    {"name": "Billion Dollar Boy", "type": "auto", "slugs": ["billiondollarboy"], "agency": True},
+    {"name": "Havas UK", "type": "auto", "slugs": ["havas", "havasuk"], "agency": True},
+    {"name": "Mother London", "type": "auto", "slugs": ["motherlondon", "mother"], "agency": True},
+    {"name": "Wieden+Kennedy", "type": "auto", "slugs": ["wiedenkennedy", "wk"], "agency": True},
+    {"name": "Jellyfish", "type": "auto", "slugs": ["jellyfish", "jellyfishgroup"], "agency": True},
+    {"name": "Croud", "type": "auto", "slugs": ["croud"], "agency": True},
+    {"name": "Hotwire", "type": "auto", "slugs": ["hotwire", "hotwireglobal"], "agency": True},
+    {"name": "Grayling", "type": "auto", "slugs": ["grayling"], "agency": True},
+    {"name": "Lexis", "type": "auto", "slugs": ["lexisagency", "lexis"], "agency": True},
+    {"name": "Shine Communications", "type": "auto", "slugs": ["shinecommunications", "shine"], "agency": True},
+    {"name": "Cirkle", "type": "auto", "slugs": ["cirkle"], "agency": True},
+    {"name": "Clarion Communications", "type": "auto", "slugs": ["clarioncommunications", "clarion"], "agency": True},
+    {"name": "Brands2Life", "type": "auto", "slugs": ["brands2life"], "agency": True},
+    {"name": "Frank PR", "type": "auto", "slugs": ["frankpr"], "agency": True},
+    {"name": "Seven Hills", "type": "auto", "slugs": ["sevenhills"], "agency": True},
+    {"name": "Prohibition PR", "type": "auto", "slugs": ["prohibitionpr"], "agency": True},
+    {"name": "Kite Factory", "type": "auto", "slugs": ["thekitefactory", "kitefactory"], "agency": True},
+    {"name": "The Social Shepherd", "type": "auto", "slugs": ["thesocialshepherd", "socialshepherd"], "agency": True},
+    {"name": "Fanbytes", "type": "auto", "slugs": ["fanbytes"], "agency": True},
+    {"name": "Whalar", "type": "auto", "slugs": ["whalar"], "agency": True},
+    {"name": "Seen Connects", "type": "auto", "slugs": ["seenconnects"], "agency": True},
+    {"name": "Gleam Futures", "type": "auto", "slugs": ["gleamfutures", "gleam"], "agency": True},
+    {"name": "Takumi", "type": "auto", "slugs": ["takumi"], "agency": True},
+    {"name": "VML UK", "type": "auto", "slugs": ["vml", "vmlyr"], "agency": True},
+    {"name": "Iris", "type": "auto", "slugs": ["iris", "irisworldwide"], "agency": True},
+    {"name": "Leo Burnett / Publicis", "type": "auto", "slugs": ["leoburnett"], "agency": True},
+    {"name": "Wavemaker", "type": "auto", "slugs": ["wavemaker"], "agency": True},
+    {"name": "Live & Breathe", "type": "auto", "slugs": ["liveandbreathe"], "agency": True},
+    {"name": "Cake (experiential)", "type": "auto", "slugs": ["cakeagency", "cake"], "agency": True},
+    {"name": "Amplify (events)", "type": "auto", "slugs": ["amplify", "weareamplify"], "agency": True},
+    {"name": "Unit9", "type": "auto", "slugs": ["unit9"], "agency": True},
+    {"name": "Pretty Green", "type": "auto", "slugs": ["prettygreen"], "agency": True},
+    {"name": "Brazen PR", "type": "auto", "slugs": ["brazenpr", "brazen"], "agency": True},
+
+    # ---------- Fashion, luxury and beauty (found automatically) ----------
+    {"name": "Burberry", "type": "auto", "slugs": ["burberry"]},
+    {"name": "YNAP / Net-a-Porter", "type": "auto", "slugs": ["ynap", "yoox"]},
+    {"name": "Depop", "type": "auto", "slugs": ["depop"]},
+    {"name": "Vinted", "type": "auto", "slugs": ["vinted"]},
+    {"name": "Vestiaire Collective", "type": "auto", "slugs": ["vestiairecollective", "vestiaire-collective"]},
+    {"name": "ASOS", "type": "auto", "slugs": ["asos"]},
+    {"name": "Pangaia", "type": "auto", "slugs": ["pangaia"]},
+    {"name": "GANNI", "type": "auto", "slugs": ["ganni"]},
+    {"name": "Represent", "type": "auto", "slugs": ["representclo", "represent"]},
+    {"name": "Self-Portrait", "type": "auto", "slugs": ["selfportrait", "self-portrait"]},
+    {"name": "Sezane", "type": "auto", "slugs": ["sezane"]},
+    {"name": "SKIMS", "type": "auto", "slugs": ["skims"]},
+    {"name": "Allbirds", "type": "auto", "slugs": ["allbirds"]},
+    {"name": "Sweaty Betty", "type": "auto", "slugs": ["sweatybetty"]},
+    {"name": "Kurt Geiger", "type": "auto", "slugs": ["kurtgeiger"]},
+    {"name": "Jigsaw", "type": "auto", "slugs": ["jigsaw", "jigsawlondon"]},
+    {"name": "Reiss", "type": "auto", "slugs": ["reiss"]},
+    {"name": "Whistles", "type": "auto", "slugs": ["whistles"]},
+    {"name": "Toast", "type": "auto", "slugs": ["toast", "toastltd"]},
+    {"name": "ME+EM", "type": "auto", "slugs": ["meandem", "me-em", "meem"]},
+    {"name": "Never Fully Dressed", "type": "auto", "slugs": ["neverfullydressed"]},
+    {"name": "Daisy London", "type": "auto", "slugs": ["daisylondon", "daisyjewellery"]},
+    {"name": "Abbott Lyon", "type": "auto", "slugs": ["abbottlyon"]},
+    {"name": "Mejuri", "type": "auto", "slugs": ["mejuri"]},
+    {"name": "Rare Beauty", "type": "auto", "slugs": ["rarebeauty"]},
+    {"name": "Huda Beauty", "type": "auto", "slugs": ["hudabeauty"]},
+    {"name": "DECIEM / The Ordinary", "type": "auto", "slugs": ["deciem"]},
+    {"name": "Olaplex", "type": "auto", "slugs": ["olaplex"]},
+    {"name": "Byredo", "type": "auto", "slugs": ["byredo"]},
+    {"name": "Cult Beauty", "type": "auto", "slugs": ["cultbeauty"]},
+    {"name": "Augustinus Bader", "type": "auto", "slugs": ["augustinusbader"]},
+    {"name": "Victoria Beckham", "type": "auto", "slugs": ["victoriabeckham"]},
+    {"name": "Pat McGrath Labs", "type": "auto", "slugs": ["patmcgrathlabs", "patmcgrath"]},
+    {"name": "Sol de Janeiro", "type": "auto", "slugs": ["soldejaneiro"]},
+    {"name": "Typology", "type": "auto", "slugs": ["typology"]},
+    {"name": "Elemis", "type": "auto", "slugs": ["elemis"]},
+    {"name": "NEOM", "type": "auto", "slugs": ["neomorganics", "neom"]},
+    {"name": "Rituals", "type": "auto", "slugs": ["rituals"]},
+    {"name": "Bloom & Wild", "type": "auto", "slugs": ["bloomandwild", "bloom-wild"]},
+    {"name": "Papier", "type": "auto", "slugs": ["papier"]},
+    {"name": "Wild Refill", "type": "auto", "slugs": ["wild", "wildrefill"]},
+    {"name": "Refy", "type": "auto", "slugs": ["refy", "refybeauty"]},
+    {"name": "Lounge Underwear", "type": "auto", "slugs": ["loungeunderwear", "lounge"]},
+    {"name": "Rhode", "type": "auto", "slugs": ["rhode", "rhodeskin"]},
+    {"name": "Kosas", "type": "auto", "slugs": ["kosas"]},
+    {"name": "Tropic Skincare", "type": "auto", "slugs": ["tropicskincare", "tropic"]},
+    {"name": "Medik8", "type": "auto", "slugs": ["medik8"]},
+    {"name": "Wella Company", "type": "auto", "slugs": ["wellacompany", "wella"]},
+    {"name": "Coty", "type": "auto", "slugs": ["coty"]},
+    {"name": "Puig", "type": "auto", "slugs": ["puig"]},
+    {"name": "L'Occitane", "type": "auto", "slugs": ["loccitane"]},
+    {"name": "Aesop", "type": "auto", "slugs": ["aesop"]},
+    {"name": "Molton Brown", "type": "auto", "slugs": ["moltonbrown"]},
+    {"name": "Diptyque", "type": "auto", "slugs": ["diptyque"]},
+    {"name": "Jimmy Choo", "type": "auto", "slugs": ["jimmychoo"]},
+
+    # ---------- Food, drink, hospitality and wellness (found automatically) ----------
+    {"name": "Oatly", "type": "auto", "slugs": ["oatly"]},
+    {"name": "Fever-Tree", "type": "auto", "slugs": ["fevertree"]},
+    {"name": "BrewDog", "type": "auto", "slugs": ["brewdog"]},
+    {"name": "GAIL's", "type": "auto", "slugs": ["gailsbakery", "gails"]},
+    {"name": "Honest Burgers", "type": "auto", "slugs": ["honestburgers"]},
+    {"name": "Ottolenghi", "type": "auto", "slugs": ["ottolenghi"]},
+    {"name": "JKS Restaurants", "type": "auto", "slugs": ["jksrestaurants"]},
+    {"name": "Gymbox", "type": "auto", "slugs": ["gymbox"]},
+    {"name": "Third Space", "type": "auto", "slugs": ["thirdspace"]},
+    {"name": "1Rebel", "type": "auto", "slugs": ["1rebel"]},
+    {"name": "Grind", "type": "auto", "slugs": ["grind", "grindcoffee"]},
+    {"name": "Oddbox", "type": "auto", "slugs": ["oddbox"]},
+    {"name": "Mindful Chef", "type": "auto", "slugs": ["mindfulchef"]},
+    {"name": "HelloFresh", "type": "auto", "slugs": ["hellofresh"]},
+    {"name": "Gousto", "type": "auto", "slugs": ["gousto"]},
+    {"name": "citizenM", "type": "auto", "slugs": ["citizenm"]},
+    {"name": "Edyn (Locke hotels)", "type": "auto", "slugs": ["edyn", "staycitygroup"]},
+    {"name": "Second Home", "type": "auto", "slugs": ["secondhome"]},
+    {"name": "Fora", "type": "auto", "slugs": ["fora", "foraspace"]},
+    {"name": "Treatwell", "type": "auto", "slugs": ["treatwell"]},
+    {"name": "ClassPass", "type": "auto", "slugs": ["classpass"]},
+    {"name": "ZOE", "type": "auto", "slugs": ["zoe", "joinzoe"]},
+    {"name": "Fresha", "type": "auto", "slugs": ["fresha"]},
+    {"name": "Tony's Chocolonely", "type": "auto", "slugs": ["tonyschocolonely"]},
+    {"name": "Pip & Nut", "type": "auto", "slugs": ["pipandnut"]},
+    {"name": "Heura", "type": "auto", "slugs": ["heura"]},
+    {"name": "Lucky Saint", "type": "auto", "slugs": ["luckysaint"]},
+    {"name": "Moju", "type": "auto", "slugs": ["moju"]},
+    {"name": "Graze", "type": "auto", "slugs": ["graze"]},
+    {"name": "Wagamama", "type": "auto", "slugs": ["wagamama"]},
+
+    # ---------- Media, music, entertainment and events (found automatically) ----------
+    {"name": "Fever (events)", "type": "auto", "slugs": ["feverup", "fever"]},
+    {"name": "Secret Cinema", "type": "auto", "slugs": ["secretcinema"]},
+    {"name": "Time Out", "type": "auto", "slugs": ["timeout", "timeoutgroup"]},
+    {"name": "Highsnobiety", "type": "auto", "slugs": ["highsnobiety"]},
+    {"name": "Hypebeast", "type": "auto", "slugs": ["hypebeast"]},
+    {"name": "Dazed Media", "type": "auto", "slugs": ["dazedmedia", "dazed"]},
+    {"name": "LADbible Group", "type": "auto", "slugs": ["ladbiblegroup", "ladbible"]},
+    {"name": "VICE", "type": "auto", "slugs": ["vice", "vicemedia"]},
+    {"name": "Live Nation", "type": "auto", "slugs": ["livenation"]},
+    {"name": "Boiler Room", "type": "auto", "slugs": ["boilerroom"]},
+    {"name": "Kobalt", "type": "auto", "slugs": ["kobalt", "kobaltmusic"]},
+    {"name": "Beggars Group", "type": "auto", "slugs": ["beggars", "beggarsgroup"]},
+    {"name": "Believe", "type": "auto", "slugs": ["believe"]},
+    {"name": "Twitch", "type": "auto", "slugs": ["twitch"]},
+    {"name": "Snap", "type": "auto", "slugs": ["snap", "snapchat"]},
+    {"name": "Riot Games", "type": "auto", "slugs": ["riotgames"]},
+    {"name": "Pinterest", "type": "auto", "slugs": ["pinterest"]},
+    {"name": "Reddit", "type": "auto", "slugs": ["reddit"]},
+    {"name": "Discord", "type": "auto", "slugs": ["discord"]},
+    {"name": "Duolingo", "type": "auto", "slugs": ["duolingo"]},
+    {"name": "Airbnb", "type": "auto", "slugs": ["airbnb"]},
+    {"name": "Squarespace", "type": "auto", "slugs": ["squarespace"]},
+    {"name": "Canva", "type": "auto", "slugs": ["canva"]},
+    {"name": "Strava", "type": "auto", "slugs": ["strava"]},
+    {"name": "Peloton", "type": "auto", "slugs": ["peloton", "onepeloton"]},
+    {"name": "Monzo", "type": "auto", "slugs": ["monzo"]},
+    {"name": "Wise", "type": "auto", "slugs": ["wise", "transferwise"]},
+    {"name": "Bumble", "type": "auto", "slugs": ["bumble"]},
+    {"name": "Hinge", "type": "auto", "slugs": ["hinge"]},
+    {"name": "Klarna", "type": "auto", "slugs": ["klarna"]},
+    {"name": "Trainline", "type": "auto", "slugs": ["trainline"]},
+    {"name": "Skyscanner", "type": "auto", "slugs": ["skyscanner"]},
+    {"name": "Cleo", "type": "auto", "slugs": ["meetcleo", "cleo", "cleoai"]},
+    {"name": "Patreon", "type": "auto", "slugs": ["patreon"]},
+    {"name": "Substack", "type": "auto", "slugs": ["substack"]},
+    {"name": "Eventbrite", "type": "auto", "slugs": ["eventbrite"]},
+    {"name": "Mumsnet", "type": "auto", "slugs": ["mumsnet"]},
+    {"name": "NBCUniversal", "type": "auto", "slugs": ["nbcuniversal"]},
+    {"name": "Condé Nast", "type": "auto", "slugs": ["condenast"]},
+    {"name": "Hearst UK", "type": "auto", "slugs": ["hearst", "hearstuk"]},
+    {"name": "Bauer Media", "type": "auto", "slugs": ["bauermedia", "bauer"]},
+    {"name": "SharkNinja", "type": "auto", "slugs": ["sharkninjaoperatingllc", "sharkninja"]},
+    {"name": "Joseph Joseph", "type": "auto", "slugs": ["josephjoseph"]},
+    {"name": "Pepperstone", "type": "auto", "slugs": ["pepperstone"]},
+    {"name": "Borough Kitchen", "type": "auto", "slugs": ["boroughkitchen", "borough-kitchen"]},
 ]
 
-PARALLEL_CHECKS = 10  # companies checked at the same time
+PARALLEL_CHECKS = 20  # companies checked at the same time
 MAX_JOB_PAGES_PER_SOURCE = 25  # new job pages opened per company per run
 STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seen.json")
 MAX_SEEN = 30000
@@ -362,18 +557,20 @@ def _word_regex(words):
 
 
 ROLE_RE = _word_regex(ROLE_KEYWORDS)
+AGENCY_ROLE_RE = _word_regex(ROLE_KEYWORDS + AGENCY_ROLE_KEYWORDS)
 LEVEL_RE = _word_regex(LEVEL_KEYWORDS)
 STOP_RE = _word_regex(STOP_WORDS)
 LOCATION_RE = re.compile(_word_regex(LOCATION_KEYWORDS).pattern + "|" + LONDON_POSTCODE,
                          re.IGNORECASE)
 
 
-def fits(title, extra="", full_text=""):
+def fits(title, extra="", full_text="", agency=False):
     """Role + level match on title/extra, no stop words anywhere."""
     if STOP_RE.search(f"{title} {extra} {full_text}"):
         return False
     text = f"{title} {extra}"
-    return bool(ROLE_RE.search(text)) and bool(LEVEL_RE.search(text))
+    role_re = AGENCY_ROLE_RE if agency else ROLE_RE
+    return bool(role_re.search(text)) and bool(LEVEL_RE.search(text))
 
 
 # =====================================================================
@@ -705,6 +902,96 @@ def list_recruitee(src):
     return out
 
 
+def list_ashby(src):
+    r = _get(f"https://api.ashbyhq.com/posting-api/job-board/{src['board']}")
+    r.raise_for_status()
+    out = []
+    for j in r.json().get("jobs", []):
+        loc = j.get("location") or ""
+        extra = [x.get("location", "") for x in (j.get("secondaryLocations") or [])
+                 if isinstance(x, dict)]
+        out.append({
+            "key": f"{src['name']}|{j.get('id')}",
+            "url": j.get("jobUrl") or j.get("applyUrl", ""),
+            "title": j.get("title", ""),
+            "location": ", ".join([loc] + extra),
+            "needs_page": False,
+        })
+    return out
+
+
+# Where each "auto" company keeps its jobs, found once and remembered in seen.json.
+AUTO_CACHE = {}
+
+
+def _quick(url):
+    """One fast request with no retries, for finding a company's job board."""
+    return requests.get(url, headers=HEADERS, timeout=15)
+
+
+def _probe(slug):
+    """Find which job-board service a company uses. Returns adapter settings or None."""
+    for host, eu in (("boards-api.greenhouse.io", False), ("boards-api.eu.greenhouse.io", True)):
+        try:
+            r = _quick(f"https://{host}/v1/boards/{slug}/jobs")
+            if r.ok and "jobs" in r.json():
+                return {"type": "greenhouse", "token": slug, "eu": eu}
+        except (requests.RequestException, ValueError):
+            pass
+    for host in ("api.lever.co", "api.eu.lever.co"):
+        try:
+            r = _quick(f"https://{host}/v0/postings/{slug}?mode=json")
+            if r.ok and isinstance(r.json(), list):
+                return {"type": "lever", "company": slug}
+        except (requests.RequestException, ValueError):
+            pass
+    checks = [
+        (f"https://api.ashbyhq.com/posting-api/job-board/{slug}",
+         lambda d: isinstance(d, dict) and "jobs" in d, {"type": "ashby", "board": slug}),
+        (f"https://apply.workable.com/api/v1/widget/accounts/{slug}",
+         lambda d: isinstance(d, dict) and "jobs" in d, {"type": "workable", "slug": slug}),
+        (f"https://{slug}.recruitee.com/api/offers/",
+         lambda d: isinstance(d, dict) and "offers" in d, {"type": "recruitee", "company": slug}),
+        (f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=1",
+         lambda d: isinstance(d, dict) and d.get("totalFound", 0) > 0,
+         {"type": "smartrecruiters", "company": slug}),
+    ]
+    for url, ok, conf in checks:
+        try:
+            r = _quick(url)
+            if r.ok and ok(r.json()):
+                return conf
+        except (requests.RequestException, ValueError):
+            pass
+    return None
+
+
+def list_auto(src):
+    name = src["name"]
+    conf = AUTO_CACHE.get(name)
+    if conf and conf.get("missing") and time.time() - conf["missing"] < 24 * 3600:
+        raise RuntimeError("страница вакансий не найдена")
+    if not conf or conf.get("missing"):
+        conf = None
+        for slug in src["slugs"]:
+            conf = _probe(slug)
+            if conf:
+                break
+        if not conf:
+            AUTO_CACHE[name] = {"missing": int(time.time())}
+            raise RuntimeError("страница вакансий не найдена")
+        AUTO_CACHE[name] = conf
+    real = dict(src, **conf)
+    try:
+        stubs = ADAPTERS[conf["type"]](real)
+    except requests.HTTPError as e:
+        if e.response is not None and e.response.status_code == 404:
+            AUTO_CACHE.pop(name, None)  # the company moved: look again next time
+        raise
+    src["_via"] = conf["type"]
+    return stubs
+
+
 ADAPTERS = {
     "workable": list_workable,
     "recruitee": list_recruitee,
@@ -713,6 +1000,8 @@ ADAPTERS = {
     "greenhouse": list_greenhouse,
     "lever": list_lever,
     "smartrecruiters": list_smartrecruiters,
+    "ashby": list_ashby,
+    "auto": list_auto,
 }
 
 
@@ -788,7 +1077,7 @@ def check_source(src, state, now):
                            or LOCATION_RE.search(full[:4000]))
             # Role and level must be in the job title itself, not in the description
             # (a chef advert can mention "events" and "assistant" in its text).
-            ok = in_city and fits(all_titles, "", full)
+            ok = in_city and fits(all_titles, "", full, agency=src.get("agency", False))
             location = "London" if in_city else ""
             job = {"title": title or s["url"], "url": s["url"], "company": name,
                    "location": location}
@@ -797,7 +1086,7 @@ def check_source(src, state, now):
             in_city = bool(LOCATION_RE.search(loc) or LOCATION_RE.search(s["title"]))
             if not in_city and src["type"] == "workday" and re.search(r"\d+\s+Locations", loc):
                 in_city = True  # multi-location posting found by a London search
-            ok = in_city and fits(s["title"])
+            ok = in_city and fits(s["title"], agency=src.get("agency", False))
             job = {"title": s["title"], "url": s["url"], "company": name, "location": loc}
         state["seen"][s["key"]] = now
         if ok:
@@ -809,6 +1098,7 @@ def check_source(src, state, now):
 
 def run():
     state = load_state()
+    AUTO_CACHE.update(state["meta"].setdefault("auto", {}))
     now = int(time.time())
     newly_baselined_before = set(state["meta"]["baselined"])
     status_lines, problems = [], []
@@ -824,7 +1114,11 @@ def run():
         state["meta"]["last_check"][name] = now
         due.append(src)
 
+    started_at = time.time()
+
     def work(src):
+        if time.time() - started_at > 390:
+            return src, [], None  # out of time for this run: checked next time
         try:
             return src, check_source(src, state, now), None
         except Exception as e:
@@ -868,6 +1162,7 @@ def run():
                 + "\n\nПерешлите это сообщение Claude, он поправит.")
 
     state["meta"]["last_run"] = now
+    state["meta"]["auto"] = AUTO_CACHE
     save_state(state)
     print(f"[done] new jobs sent: {sent}")
 
@@ -914,7 +1209,16 @@ def tg_send_long(text):
 
 
 def test():
+    state = load_state()
+    # A test always looks again for companies whose job page was not found before.
+    AUTO_CACHE.update({k: v for k, v in state["meta"].get("auto", {}).items()
+                       if not v.get("missing")})
+
+    started_at = time.time()
+
     def probe(src):
+        if time.time() - started_at > 360:
+            return src, [], RuntimeError("не успел проверить, проверю в следующий раз"), []
         try:
             stubs = ADAPTERS[src["type"]](src)
             extra = diagnose(src) if (not stubs and src["type"] == "page") else []
@@ -925,8 +1229,11 @@ def test():
     with ThreadPoolExecutor(max_workers=PARALLEL_CHECKS) as ex:
         results = list(ex.map(probe, SOURCES))
 
-    ok_lines, bad_lines, empty_lines, details = [], [], [], []
+    ok_lines, bad_lines, empty_lines, details, notfound = [], [], [], [], []
     for src, stubs, e, extra in results:
+        if e is not None and "не найдена" in str(e):
+            notfound.append(src["name"])
+            continue
         if e is not None:
             bad_lines.append(f"❌ {src['name']}: {str(e)[:120]}")
             continue
@@ -945,11 +1252,15 @@ def test():
              f"Работают {len(ok_lines) + len(empty_lines)} из {len(SOURCES)} компаний.", ""]
     if bad_lines:
         lines += ["Не получилось проверить:"] + bad_lines + [""]
+    if notfound:
+        lines += [f"Не нашёл страницу вакансий ({len(notfound)}): " + ", ".join(notfound), ""]
     if empty_lines:
         lines += ["Сайт работает, но сейчас нет открытых вакансий (бот следит и пришлёт первую же):"]
         lines += empty_lines + [""]
     lines += ["Работают (сколько вакансий видно сейчас):"] + ok_lines
     lines += ["", "Если где-то ⚠️ или ❌, перешлите эти сообщения Claude."]
+    state["meta"]["auto"] = AUTO_CACHE
+    save_state(state)
     msg = "\n".join(lines)
     print(msg)
     tg_send_long(msg)
